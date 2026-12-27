@@ -4,15 +4,25 @@ on:
   workflow_dispatch:
     inputs:
       plugin_id:
-        description: '目标插件 ID（留空则发布全部插件）'
+        description: '目标插件 ID（留空则批量发布全部插件）'
         type: string
         required: false
         default: ''
       dry_run:
-        description: '仅构建校验与生成本地索引预览，不上传 Release 也不提交索引'
+        description: '仅预演校验并比对远端索引，不上传 Release 也不写入远端索引'
         type: boolean
         required: false
         default: true
+      force:
+        description: '强制覆写同版本 Release 资产与索引快照（仍严禁版本回退）'
+        type: boolean
+        required: false
+        default: false
+      core_ref:
+        description: 'Layer-1 通用核心仓库 eucli-projects/release-workflows 的分支或标签'
+        type: string
+        required: false
+        default: 'main'
 
 permissions:
   contents: write
@@ -23,77 +33,93 @@ concurrency:
 
 jobs:
   publish:
-    name: Validate, Pack & Publish Plugins
+    name: Validate, Pack & Publish via Layer-1 Release Core
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout plugin repository
         uses: actions/checkout@v7
         with:
+          path: repo
           fetch-depth: 0
+
+      - name: Checkout Layer-1 release core
+        uses: actions/checkout@v7
+        with:
+          repository: eucli-projects/release-workflows
+          ref: ${{ inputs.core_ref }}
+          path: core
 
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version-file: repo/go.mod
 
-      - name: Run full test suite
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Run full test suite and plugin validation
+        shell: bash
+        env:
+          RELEASE_WORKFLOWS_CORE_DIR: ${{ github.workspace }}/core
         run: |
+          set -euo pipefail
+          cd repo
           go vet ./...
           go test -count=1 ./...
+          go run ./cmd/plugin-pack validate --root .
+          node --test tools/release/driver.test.mjs
 
-      - name: Pack plugins and build static store index
+      - name: Pack plugins and emit Layer-1 publish specs into runner temp
         shell: bash
         env:
           PLUGIN_ID: ${{ inputs.plugin_id }}
+          RELEASE_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          args=(--root . --out dist/plugins --index registry/index.json)
+          OUT_DIR="${RUNNER_TEMP}/eucli-fetch-plugins-dist"
+          SPECS_DIR="${RUNNER_TEMP}/eucli-fetch-plugins-specs"
+          rm -rf "$OUT_DIR" "$SPECS_DIR"
+          mkdir -p "$OUT_DIR" "$SPECS_DIR"
+
+          args=(
+            --root .
+            --out "$OUT_DIR"
+            --specs-dir "$SPECS_DIR"
+            --release-repo "$RELEASE_REPO"
+            --index-repo "$RELEASE_REPO"
+            --index-branch main
+            --index-file registry/index.json
+          )
           if [ -n "$PLUGIN_ID" ]; then
             args+=(--plugin "$PLUGIN_ID")
           fi
-          go run ./cmd/plugin-pack build-index "${args[@]}"
-          ls -lh dist/plugins
+          (cd repo && go run ./cmd/plugin-pack emit-specs "${args[@]}")
+          ls -lh "$OUT_DIR" "$SPECS_DIR"
 
-      - name: Upload plugin releases to this plugin repository (when not dry_run)
-        if: ${{ !inputs.dry_run }}
+      - name: Execute atomic release transaction via Layer-1 core
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PLUGIN_ID: ${{ inputs.plugin_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
-          while IFS=$'\t' read -r pid ver files_csv; do
-            if [ -n "$PLUGIN_ID" ] && [ "$pid" != "$PLUGIN_ID" ]; then
-              continue
-            fi
-            tag="${pid}-v${ver}"
-            IFS=',' read -r -a file_list <<< "$files_csv"
-            upload_paths=()
-            for fname in "${file_list[@]}"; do
-              fpath="dist/plugins/${fname}"
-              test -f "$fpath"
-              upload_paths+=("$fpath")
-            done
-            if gh release view "$tag" >/dev/null 2>&1; then
-              gh release upload "$tag" "${upload_paths[@]}" --clobber
-            else
-              gh release create "$tag" "${upload_paths[@]}" \
-                --title "$tag" \
-                --notes "Official efetch provider plugin release ${tag}"
-            fi
-          done < <(jq -r '
-            .plugins[]
-            | .id as $id
-            | .latestVersion as $ver
-            | (.versions[] | select(.version == $ver))
-            | [$id, $ver, ([.artifacts[] | (.url | split("/") | last)] | join(","))]
-            | @tsv
-          ' registry/index.json)
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add registry/index.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(registry): update static plugin index"
-            git push origin HEAD:main
+          SPECS_DIR="${RUNNER_TEMP}/eucli-fetch-plugins-specs"
+          args=(
+            repo/tools/release/cli.mjs
+            --core core
+            --specs-dir "$SPECS_DIR"
+          )
+          if [ -n "$PLUGIN_ID" ]; then
+            args+=(--plugin "$PLUGIN_ID")
           fi
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          if [ "$FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          node "${args[@]}"

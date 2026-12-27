@@ -41,8 +41,50 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Run plugin tests and pack checks
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Run plugin tests, validation, and release driver unit tests
         run: |
           go vet ./...
           go test -count=1 ./...
           go run ./cmd/plugin-pack validate --root .
+          node --test tools/release/driver.test.mjs
+
+  verify-release-core:
+    name: Verify Layer-1 Release Core Integration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout plugin repository
+        uses: actions/checkout@v7
+        with:
+          path: repo
+          fetch-depth: 0
+
+      - name: Checkout Layer-1 release core
+        uses: actions/checkout@v7
+        with:
+          repository: eucli-projects/release-workflows
+          ref: main
+          path: core
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: repo/go.mod
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Run Layer-1 integration tests (real emit-specs + release-workflows)
+        shell: bash
+        env:
+          RELEASE_WORKFLOWS_CORE_DIR: ${{ github.workspace }}/core
+        run: |
+          set -euo pipefail
+          cd repo
+          node --test tools/release/driver.test.mjs

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T19:59:38Z",
+  "updatedAt": "2026-12-27T20:03:59Z",
   "plugins": [
     {
       "id": "anysearch",
@@ -23,13 +23,13 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/anysearch-v1.0.0/anysearch-1.0.0-any.zip",
-              "sha256": "04266bf1cc2d12459a975c4667f6b931bc77fedb3ff537307ea2c1034317531a",
+              "sha256": "006c6363dc2142008bf949cd605dc3651ae4e26aacb2f9910ca23ad563a56fd2",
               "size": 1890,
               "format": "zip"
             }
@@ -60,14 +60,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/brightdata-v1.0.0/brightdata-1.0.0-any.zip",
-              "sha256": "367fca4ca8baaae7feb3ec3ab7305453c57049dd9dc4a410d2769d54b1e98592",
-              "size": 2241,
+              "sha256": "b80a0b0d842a6b859f0666f420beef97778b3c41ad6b5c96103ce441c29a246a",
+              "size": 2232,
               "format": "zip"
             }
           ]
@@ -96,14 +96,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/cloudflare-v1.0.0/cloudflare-1.0.0-any.zip",
-              "sha256": "d460eb5c52386bf210672a83b158c412a09d30993810bd3ca12e5adc7efe8aae",
-              "size": 2206,
+              "sha256": "79124019092c39e52e0765b577f0369784858ef126ad7b7076aef3205e76073d",
+              "size": 2199,
               "format": "zip"
             }
           ]
@@ -131,14 +131,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/deepseek-v1.0.0/deepseek-1.0.0-any.zip",
-              "sha256": "1df288e8b53cd9880b9a737d8cc05a38796bce16bc55a57dcb8507a86d2b979e",
-              "size": 2117,
+              "sha256": "6183566714dc8a7f08b1536048456decd9de6b3649594e5fe0542d87a0109c28",
+              "size": 2082,
               "format": "zip"
             }
           ]
@@ -169,14 +169,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/exa-v1.0.0/exa-1.0.0-any.zip",
-              "sha256": "b749dfb3586435a8953cebcd3117da9bff89b413b727ed68bf5d3cf87d1b1baa",
-              "size": 2323,
+              "sha256": "51a0fb50d6c50023ff23d26327db6a6709518bca26e256d6423060fd895a0bc1",
+              "size": 2305,
               "format": "zip"
             }
           ]
@@ -207,14 +207,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/firecrawl-v1.0.0/firecrawl-1.0.0-any.zip",
-              "sha256": "95f7ac54a09b47f07feffacb875412b13646d6ecb33f7ac8dcde6022abd76970",
-              "size": 2484,
+              "sha256": "fe9d782d10d91f2c31d7052c2321f499165942a55b871ad8372b57040e1f14ef",
+              "size": 2465,
               "format": "zip"
             }
           ]
@@ -245,14 +245,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/jina-v1.0.0/jina-1.0.0-any.zip",
-              "sha256": "d22c039bb1466182e5b9938ed5ede5431e633bd783ea1f08bf0efe6e92331c17",
-              "size": 2655,
+              "sha256": "b92b5c993b334788afe8043156830d5069f34c51ecb9740a478fd8aec949e023",
+              "size": 2635,
               "format": "zip"
             }
           ]
@@ -283,14 +283,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/parallel-v1.0.0/parallel-1.0.0-any.zip",
-              "sha256": "0e201253fdbe4d01e0c74a4716211017e953357f293587ceb42dcefdf1adc019",
-              "size": 2371,
+              "sha256": "71e03cc4721c56c14fe56e58c8c99d3246329493423587765210126e3e27d891",
+              "size": 2361,
               "format": "zip"
             }
           ]
@@ -322,14 +322,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/scraperapi-v1.0.0/scraperapi-1.0.0-any.zip",
-              "sha256": "374c3d100a35c9097db922faff18348828a44007dbe30fb0b200f03fa9de5d66",
-              "size": 2139,
+              "sha256": "9f052d54f66c5978354c714a104868e344cdfab0e27a8c0483d842fea2c531f3",
+              "size": 2134,
               "format": "zip"
             }
           ]
@@ -361,14 +361,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/scrapingbee-v1.0.0/scrapingbee-1.0.0-any.zip",
-              "sha256": "512eef9b738dfe4347e35d420995dbc3bfe09216c5bec74d0f779eeb269189f5",
-              "size": 2141,
+              "sha256": "2efcc01693c16824badb555711fc760cd3f02bd90f3686ef71c62a5852b51c4c",
+              "size": 2136,
               "format": "zip"
             }
           ]
@@ -397,14 +397,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/serper-v1.0.0/serper-1.0.0-any.zip",
-              "sha256": "42f83af4b583eb82d71a14de1dc608942663957b12672ef3653620ea20f771da",
-              "size": 1876,
+              "sha256": "7c0beeaa151edfd21168df6a38095689b5da43993fad773b61234659fe80e39a",
+              "size": 1873,
               "format": "zip"
             }
           ]
@@ -436,14 +436,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/spider-v1.0.0/spider-1.0.0-any.zip",
-              "sha256": "21cbf9c6afac34fbbf360b441b1312cafe2aeeec3fd4461abbdc9acc639b3575",
-              "size": 2345,
+              "sha256": "a04b187b38c752cf69b6c10a58e0c1e97059e9d3339db710e2124866c085efc8",
+              "size": 2333,
               "format": "zip"
             }
           ]
@@ -475,14 +475,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/tavily-v1.0.0/tavily-1.0.0-any.zip",
-              "sha256": "ed501a4f35bfd15f2d3712774293f76497ad648b4a13cc5d99be5bb2ccd75bd2",
-              "size": 2669,
+              "sha256": "54765640001fcee51ad5efd01ac6de14291dbcc62ada2b6cd2296989858a6977",
+              "size": 2652,
               "format": "zip"
             }
           ]
@@ -512,14 +512,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/you-v1.0.0/you-1.0.0-any.zip",
-              "sha256": "5f21eda7dcc12e6137d69c37f66f597b1976f868e856b8f22c6454f4231abd5b",
-              "size": 2178,
+              "sha256": "50a96729e9449b7417b4f524dfe122bef8ef631266ccc88c47a19adb33855c2a",
+              "size": 2172,
               "format": "zip"
             }
           ]
@@ -548,14 +548,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/zhipu-v1.0.0/zhipu-1.0.0-any.zip",
-              "sha256": "588b5b1f9a3297237920166207214469f9304decb95d64e6d182b87df85aac34",
-              "size": 2324,
+              "sha256": "4ac2872059f3241ff7ffb024ad8618d51e29fbd03af4e6f640c2706ead744b3a",
+              "size": 2313,
               "format": "zip"
             }
           ]
@@ -585,14 +585,14 @@
             "maximumVersionExclusive": "2.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T19:59:38Z",
+          "publishedAt": "2026-12-27T20:03:59Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/zyte-v1.0.0/zyte-1.0.0-any.zip",
-              "sha256": "29425dd935b60bc6e47138d7baf19449937b004279b9b7a3dc2915b9d92450dd",
-              "size": 2094,
+              "sha256": "0871f71b44ba4670c98abb67dea51252b2cc07f2a2a618e467fb3fa805c430bc",
+              "size": 2078,
               "format": "zip"
             }
           ]

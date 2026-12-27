@@ -1,0 +1,51 @@
+{
+  "baseUrl": "https://ydc-index.io",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/v1/extract",
+      "authHeader": {
+        "name": "X-API-Key"
+      },
+      "bodyTemplate": {
+        "url": "{url}",
+        "full_page": {
+          "extraction_formats": ["$format"]
+        },
+        "parse_effort": "$option:parse_effort",
+        "max_age": "$option:max_age"
+      },
+      "modeOverrides": {
+        "fast": {
+          "bodyFields": {
+            "parse_effort": "lite"
+          }
+        },
+        "render": {
+          "bodyFields": {
+            "parse_effort": "standard"
+          }
+        },
+        "html": {
+          "bodyFields": {
+            "full_page": {
+              "extraction_formats": ["html"]
+            }
+          }
+        }
+      },
+      "response": {
+        "extractUrlPath": ["url"],
+        "extractTitlePath": ["title"],
+        "extractContentPath": ["contents.full_page.markdown", "contents.full_page.html"],
+        "extractHtmlPath": ["contents.full_page.html"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

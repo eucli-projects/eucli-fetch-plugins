@@ -1,0 +1,49 @@
+{
+  "baseUrl": "https://r.jina.ai",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "headers": {
+        "X-Return-Format": "{option.return_format|format}",
+        "X-Engine": "{option.engine}",
+        "X-Target-Selector": "{option.target_selector|selector}",
+        "X-Remove-Selector": "{option.remove_selector}",
+        "X-Token-Budget": "{option.token_budget}",
+        "X-No-Cache": "{option.no_cache}"
+      },
+      "bodyTemplate": {
+        "url": "{url}"
+      },
+      "modeOverrides": {
+        "fast": {
+          "headers": {
+            "X-Engine": "direct"
+          }
+        },
+        "render": {
+          "headers": {
+            "X-Engine": "browser"
+          }
+        }
+      },
+      "response": {
+        "extractUrlPath": ["data.url"],
+        "extractTitlePath": ["data.title"],
+        "extractDescriptionPath": ["data.description"],
+        "extractContentPath": ["data.content", "data.text", "data.html"],
+        "extractHtmlPath": ["data.html"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

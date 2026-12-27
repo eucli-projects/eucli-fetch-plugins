@@ -1,0 +1,33 @@
+{
+  "baseUrl": "https://api.cloudflare.com",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/client/v4/accounts/{option.account_id|config.accountId}/browser-rendering/markdown",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "url": "{url}",
+        "userAgent": "$option:user_agent"
+      },
+      "modeOverrides": {
+        "html": {
+          "path": "/client/v4/accounts/{option.account_id|config.accountId}/browser-rendering/content"
+        }
+      },
+      "response": {
+        "successField": "success",
+        "messageField": "errors.0.message",
+        "extractContentPath": ["result"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

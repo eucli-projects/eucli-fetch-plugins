@@ -1,0 +1,94 @@
+{
+  "baseUrl": "https://api.tavily.com",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/extract",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "urls": "$urls",
+        "format": "$format",
+        "extract_depth": "$option:extract_depth",
+        "query": "$objective",
+        "chunks_per_source": "$option:chunks_per_source",
+        "include_images": "$option:include_images",
+        "include_favicon": "$option:include_favicon",
+        "include_usage": true,
+        "timeout": "$timeoutSec"
+      },
+      "modeOverrides": {
+        "render": {
+          "bodyFields": {
+            "extract_depth": "advanced"
+          }
+        },
+        "text": {
+          "bodyFields": {
+            "format": "text"
+          }
+        }
+      },
+      "response": {
+        "extractUrlPath": ["results.0.url"],
+        "extractContentPath": ["results.0.raw_content"],
+        "creditsPath": ["usage.credits_used"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402, 432, 433],
+        "rateLimitStatusCodes": [429]
+      }
+    },
+    "batch": {
+      "method": "POST",
+      "path": "/extract",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "urls": "$urls",
+        "format": "$format",
+        "extract_depth": "$option:extract_depth",
+        "query": "$objective",
+        "chunks_per_source": "$option:chunks_per_source",
+        "include_images": "$option:include_images",
+        "include_favicon": "$option:include_favicon",
+        "include_usage": true,
+        "timeout": "$timeoutSec"
+      },
+      "modeOverrides": {
+        "render": {
+          "bodyFields": {
+            "extract_depth": "advanced"
+          }
+        },
+        "text": {
+          "bodyFields": {
+            "format": "text"
+          }
+        }
+      },
+      "response": {
+        "documentsPath": ["results"],
+        "docFields": {
+          "url": ["url"],
+          "content": ["raw_content"]
+        },
+        "failedPath": ["failed_results"],
+        "failedFields": {
+          "url": ["url"],
+          "error": ["error"]
+        },
+        "creditsPath": ["usage.credits_used"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402, 432, 433],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

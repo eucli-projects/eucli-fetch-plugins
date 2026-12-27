@@ -1,0 +1,55 @@
+{
+  "protocolVersion": 1,
+  "id": "firecrawl",
+  "name": "Firecrawl Scrape",
+  "description": "Firecrawl v2 网页抓取标杆（/v2/scrape），强动态渲染、PDF 解析与隐身代理增强",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["markdown", "text", "html", "render", "stealth"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["FIRECRAWL_API_KEY"],
+    "configKey": "firecrawl"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "costHintUsd": 0.005,
+  "options": [
+    {
+      "name": "only_main_content",
+      "type": "bool",
+      "scope": "request",
+      "default": "true",
+      "description": "是否自动剔除导航栏、页脚与侧边栏仅保留正文"
+    },
+    {
+      "name": "wait_for",
+      "type": "int",
+      "scope": "request",
+      "description": "页面加载后额外等待 JS 渲染的毫秒数"
+    },
+    {
+      "name": "mobile",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否使用移动端视口模拟抓取"
+    },
+    {
+      "name": "proxy",
+      "type": "enum",
+      "scope": "request",
+      "default": "auto",
+      "enum": ["basic", "stealth", "auto"],
+      "description": "代理档位：basic 基础代理，stealth 强反爬隐身代理，auto 自动选择"
+    }
+  ],
+  "guide": "guide.md"
+}

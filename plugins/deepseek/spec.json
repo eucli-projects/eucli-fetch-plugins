@@ -1,0 +1,26 @@
+{
+  "baseUrl": "https://api.deepseek.com",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/v1/tools/fetch",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "url": "{url}"
+      },
+      "response": {
+        "extractTitlePath": ["title"],
+        "extractContentPath": ["content"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

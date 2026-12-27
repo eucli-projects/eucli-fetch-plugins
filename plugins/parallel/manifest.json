@@ -1,0 +1,49 @@
+{
+  "protocolVersion": 1,
+  "id": "parallel",
+  "name": "Parallel Extract",
+  "description": "Parallel AI 官方批量提取接口（/v1/extract），支持目标导向精准摘录、PDF 与月免 5000 次",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch", "batch"],
+  "modes": ["fast", "markdown", "render", "batch"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["PARALLEL_API_KEY"],
+    "configKey": "parallel"
+  },
+  "limits": {
+    "maxBatchUrls": 10
+  },
+  "costHintUsd": 0.001,
+  "options": [
+    {
+      "name": "full_content",
+      "type": "bool",
+      "scope": "request",
+      "default": "true",
+      "description": "是否返回完整 Markdown 正文（与 --objective 联用时可设 false 仅取精准摘录）"
+    },
+    {
+      "name": "excerpts",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否按 --objective 返回聚焦摘录片段"
+    },
+    {
+      "name": "extract_mode",
+      "type": "enum",
+      "scope": "request",
+      "default": "fast",
+      "enum": ["fast", "standard"],
+      "description": "提取模式：fast 低延迟，standard 深度渲染解析"
+    }
+  ],
+  "guide": "guide.md"
+}

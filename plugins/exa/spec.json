@@ -1,0 +1,75 @@
+{
+  "baseUrl": "https://api.exa.ai",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/contents",
+      "authHeader": {
+        "name": "x-api-key"
+      },
+      "bodyTemplate": {
+        "urls": "$urls",
+        "text": true,
+        "livecrawl": "$option:livecrawl",
+        "livecrawlTimeout": "$option:livecrawl_timeout",
+        "subpages": "$option:subpages",
+        "maxCharacters": "$maxChars"
+      },
+      "modeOverrides": {
+        "fast": {
+          "bodyFields": {
+            "livecrawl": "never"
+          }
+        }
+      },
+      "response": {
+        "extractUrlPath": ["results.0.url"],
+        "extractTitlePath": ["results.0.title"],
+        "extractAuthorPath": ["results.0.author"],
+        "extractPublishedAtPath": ["results.0.publishedDate"],
+        "extractContentPath": ["results.0.text", "results.0.highlights"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    },
+    "batch": {
+      "method": "POST",
+      "path": "/contents",
+      "authHeader": {
+        "name": "x-api-key"
+      },
+      "bodyTemplate": {
+        "urls": "$urls",
+        "text": true,
+        "livecrawl": "$option:livecrawl",
+        "livecrawlTimeout": "$option:livecrawl_timeout",
+        "subpages": "$option:subpages",
+        "maxCharacters": "$maxChars"
+      },
+      "modeOverrides": {
+        "fast": {
+          "bodyFields": {
+            "livecrawl": "never"
+          }
+        }
+      },
+      "response": {
+        "documentsPath": ["results"],
+        "docFields": {
+          "url": ["url"],
+          "title": ["title"],
+          "content": ["text", "highlights"],
+          "author": ["author"],
+          "publishedAt": ["publishedDate"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

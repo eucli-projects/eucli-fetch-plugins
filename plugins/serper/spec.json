@@ -1,0 +1,40 @@
+{
+  "baseUrl": "https://scrape.serper.dev",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/",
+      "authHeader": {
+        "name": "X-API-KEY"
+      },
+      "bodyTemplate": {
+        "url": "{url}",
+        "includeMarkdown": "$option:include_markdown"
+      },
+      "modeOverrides": {
+        "markdown": {
+          "bodyFields": {
+            "includeMarkdown": true
+          }
+        },
+        "text": {
+          "bodyFields": {
+            "includeMarkdown": false
+          }
+        }
+      },
+      "response": {
+        "extractTitlePath": ["metadata.title", "title"],
+        "extractDescriptionPath": ["metadata.description"],
+        "extractContentPath": ["markdown", "text"],
+        "creditsPath": ["credits"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

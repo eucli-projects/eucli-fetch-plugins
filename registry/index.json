@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27T19:59:38Z",
+  "plugins": [
+    {
+      "id": "anysearch",
+      "name": "AnySearch Extract",
+      "description": "AnySearch 官方网页正文提取接口（/v1/extract），支持免 Key 试用与多 Key 高并发轮换",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "fast",
+        "markdown"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/anysearch-v1.0.0/anysearch-1.0.0-any.zip",
+              "sha256": "04266bf1cc2d12459a975c4667f6b931bc77fedb3ff537307ea2c1034317531a",
+              "size": 1890,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brightdata",
+      "name": "Bright Data Web Unlocker",
+      "description": "Bright Data 企业级 Web Unlocker 破盾接口，自动过验证码与强反爬并直出 Markdown",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "markdown",
+        "html",
+        "render",
+        "stealth"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/brightdata-v1.0.0/brightdata-1.0.0-any.zip",
+              "sha256": "367fca4ca8baaae7feb3ec3ab7305453c57049dd9dc4a410d2769d54b1e98592",
+              "size": 2241,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Browser Rendering",
+      "description": "Cloudflare 边缘无头浏览器渲染接口（/browser-rendering/markdown），按浏览器小时超低价计费",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "markdown",
+        "html",
+        "render"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/cloudflare-v1.0.0/cloudflare-1.0.0-any.zip",
+              "sha256": "d460eb5c52386bf210672a83b158c412a09d30993810bd3ca12e5adc7efe8aae",
+              "size": 2206,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek Fetch",
+      "description": "DeepSeek 官方网页抓取接口（/v1/tools/fetch），高性价比直出干净 Markdown，失败不计费",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "fast",
+        "markdown"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/deepseek-v1.0.0/deepseek-1.0.0-any.zip",
+              "sha256": "1df288e8b53cd9880b9a737d8cc05a38796bce16bc55a57dcb8507a86d2b979e",
+              "size": 2117,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exa",
+      "name": "Exa Contents",
+      "description": "Exa 官方网页正文批量提取接口（/contents），支持索引秒读与 livecrawl 实时抓取",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch",
+        "batch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "text",
+        "batch"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/exa-v1.0.0/exa-1.0.0-any.zip",
+              "sha256": "b749dfb3586435a8953cebcd3117da9bff89b413b727ed68bf5d3cf87d1b1baa",
+              "size": 2323,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl Scrape",
+      "description": "Firecrawl v2 网页抓取标杆（/v2/scrape），强动态渲染、PDF 解析与隐身代理增强",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "markdown",
+        "text",
+        "html",
+        "render",
+        "stealth"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/firecrawl-v1.0.0/firecrawl-1.0.0-any.zip",
+              "sha256": "95f7ac54a09b47f07feffacb875412b13646d6ecb33f7ac8dcde6022abd76970",
+              "size": 2484,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jina",
+      "name": "Jina Reader",
+      "description": "Jina Reader 官方转 Markdown 接口（r.jina.ai），免 Key 20 RPM 起步，支持引擎切换与 CSS 裁剪",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "text",
+        "html",
+        "render"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/jina-v1.0.0/jina-1.0.0-any.zip",
+              "sha256": "d22c039bb1466182e5b9938ed5ede5431e633bd783ea1f08bf0efe6e92331c17",
+              "size": 2655,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "name": "Parallel Extract",
+      "description": "Parallel AI 官方批量提取接口（/v1/extract），支持目标导向精准摘录、PDF 与月免 5000 次",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch",
+        "batch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "render",
+        "batch"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/parallel-v1.0.0/parallel-1.0.0-any.zip",
+              "sha256": "0e201253fdbe4d01e0c74a4716211017e953357f293587ceb42dcefdf1adc019",
+              "size": 2371,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scraperapi",
+      "name": "ScraperAPI",
+      "description": "ScraperAPI 高性价比代理轮换与渲染抓取接口，原生支持 output_format=markdown",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "text",
+        "html",
+        "render",
+        "stealth"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/scraperapi-v1.0.0/scraperapi-1.0.0-any.zip",
+              "sha256": "374c3d100a35c9097db922faff18348828a44007dbe30fb0b200f03fa9de5d66",
+              "size": 2139,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scrapingbee",
+      "name": "ScrapingBee",
+      "description": "ScrapingBee 高口碑无头渲染与隐身代理接口（/api/v1），原生直出 Markdown",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "text",
+        "html",
+        "render",
+        "stealth"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/scrapingbee-v1.0.0/scrapingbee-1.0.0-any.zip",
+              "sha256": "512eef9b738dfe4347e35d420995dbc3bfe09216c5bec74d0f779eeb269189f5",
+              "size": 2141,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serper",
+      "name": "Serper Scrape",
+      "description": "Serper 官方极速网页抓取接口（scrape.serper.dev），与 Serper 搜索共用密钥",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "text"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/serper-v1.0.0/serper-1.0.0-any.zip",
+              "sha256": "42f83af4b583eb82d71a14de1dc608942663957b12672ef3653620ea20f771da",
+              "size": 1876,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spider",
+      "name": "Spider Cloud",
+      "description": "Spider Cloud Rust 高并发抓取接口（/scrape），智能 HTTP/Chrome 切换与按流量超低成本",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "text",
+        "html",
+        "render",
+        "stealth"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/spider-v1.0.0/spider-1.0.0-any.zip",
+              "sha256": "21cbf9c6afac34fbbf360b441b1312cafe2aeeec3fd4461abbdc9acc639b3575",
+              "size": 2345,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily Extract",
+      "description": "Tavily 官方批量网页提取接口（/extract），单次最多 20 URL，支持深度模式与相关性切片",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch",
+        "batch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "text",
+        "render",
+        "batch"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/tavily-v1.0.0/tavily-1.0.0-any.zip",
+              "sha256": "ed501a4f35bfd15f2d3712774293f76497ad648b4a13cc5d99be5bb2ccd75bd2",
+              "size": 2669,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "you",
+      "name": "You.com Extract",
+      "description": "You.com 官方网页与复杂文档提取接口（ydc-index.io/v1/extract），PDF 表格与财报解析极强",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "html",
+        "render"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/you-v1.0.0/you-1.0.0-any.zip",
+              "sha256": "5f21eda7dcc12e6137d69c37f66f597b1976f868e856b8f22c6454f4231abd5b",
+              "size": 2178,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhipu",
+      "name": "Zhipu Web Reader",
+      "description": "智谱开放平台官方网页阅读接口（/api/paas/v4/reader），中文站点友好、支持缓存与图片保留控制",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "fast",
+        "markdown",
+        "text"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/zhipu-v1.0.0/zhipu-1.0.0-any.zip",
+              "sha256": "588b5b1f9a3297237920166207214469f9304decb95d64e6d182b87df85aac34",
+              "size": 2324,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zyte",
+      "name": "Zyte API",
+      "description": "Zyte 企业级反封锁与 AI 自动正文提取接口（/v1/extract），HTTP Basic 鉴权直出 Markdown",
+      "kind": "declarative",
+      "capabilities": [
+        "fetch"
+      ],
+      "modes": [
+        "markdown",
+        "html",
+        "render",
+        "stealth"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "2.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T19:59:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-fetch-plugins/releases/download/zyte-v1.0.0/zyte-1.0.0-any.zip",
+              "sha256": "29425dd935b60bc6e47138d7baf19449937b004279b9b7a3dc2915b9d92450dd",
+              "size": 2094,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

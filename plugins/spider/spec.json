@@ -1,0 +1,52 @@
+{
+  "baseUrl": "https://api.spider.cloud",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/scrape",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "url": "{url}",
+        "return_format": "$format",
+        "request": "$option:request",
+        "readability": "$option:readability",
+        "anti_bot": "$option:anti_bot",
+        "country_code": "$option:country_code"
+      },
+      "modeOverrides": {
+        "fast": {
+          "bodyFields": {
+            "request": "http"
+          }
+        },
+        "render": {
+          "bodyFields": {
+            "request": "chrome"
+          }
+        },
+        "stealth": {
+          "bodyFields": {
+            "request": "chrome",
+            "anti_bot": true
+          }
+        }
+      },
+      "response": {
+        "extractUrlPath": ["url", "0.url"],
+        "extractTitlePath": ["metadata.title", "0.metadata.title"],
+        "extractDescriptionPath": ["metadata.description", "0.metadata.description"],
+        "extractContentPath": ["content", "0.content"],
+        "costPath": ["costs.total_cost", "0.costs.total_cost"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

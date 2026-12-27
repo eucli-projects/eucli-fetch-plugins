@@ -1,0 +1,47 @@
+{
+  "baseUrl": "https://api.scraperapi.com",
+  "operations": {
+    "fetch": {
+      "method": "GET",
+      "path": "/",
+      "authQueryParam": "api_key",
+      "queryParams": [
+        { "name": "url", "value": "{url}" },
+        { "name": "output_format", "value": "{option.output_format|format}" },
+        { "name": "render", "value": "{option.render}", "omitEmpty": true },
+        { "name": "premium", "value": "{option.premium}", "omitEmpty": true },
+        { "name": "ultra_premium", "value": "{option.ultra_premium}", "omitEmpty": true },
+        { "name": "country_code", "value": "{option.country_code}", "omitEmpty": true }
+      ],
+      "modeOverrides": {
+        "fast": {
+          "queryParams": [
+            { "name": "render", "value": "false" }
+          ]
+        },
+        "render": {
+          "queryParams": [
+            { "name": "render", "value": "true" }
+          ]
+        },
+        "stealth": {
+          "queryParams": [
+            { "name": "render", "value": "true" },
+            { "name": "ultra_premium", "value": "true" }
+          ]
+        },
+        "html": {
+          "queryParams": [
+            { "name": "output_format", "value": "html" }
+          ]
+        }
+      },
+      "response": {
+        "plainTextBody": true,
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

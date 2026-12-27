@@ -1,0 +1,24 @@
+{
+  "protocolVersion": 1,
+  "id": "anysearch",
+  "name": "AnySearch Extract",
+  "description": "AnySearch 官方网页正文提取接口（/v1/extract），支持免 Key 试用与多 Key 高并发轮换",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["fast", "markdown"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": false,
+    "allowAnonymous": true,
+    "envVars": ["ANYSEARCH_API_KEY"],
+    "configKey": "anysearch"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "guide": "guide.md"
+}

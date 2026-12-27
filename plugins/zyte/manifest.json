@@ -1,0 +1,39 @@
+{
+  "protocolVersion": 1,
+  "id": "zyte",
+  "name": "Zyte API",
+  "description": "Zyte 企业级反封锁与 AI 自动正文提取接口（/v1/extract），HTTP Basic 鉴权直出 Markdown",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["markdown", "html", "render", "stealth"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["ZYTE_API_KEY"],
+    "configKey": "zyte"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "browser_html",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否强制启用真实浏览器返回渲染后 HTML"
+    },
+    {
+      "name": "geolocation",
+      "type": "string",
+      "scope": "request",
+      "description": "代理地理位置两字母国家代码（如 US / DE / JP）"
+    }
+  ],
+  "guide": "guide.md"
+}

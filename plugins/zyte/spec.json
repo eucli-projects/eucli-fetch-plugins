@@ -1,0 +1,35 @@
+{
+  "baseUrl": "https://api.zyte.com",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/v1/extract",
+      "authBasicUser": true,
+      "bodyTemplate": {
+        "url": "{url}",
+        "markdown": true,
+        "browserHtml": "$option:browser_html",
+        "geolocation": "$option:geolocation"
+      },
+      "modeOverrides": {
+        "html": {
+          "bodyFields": {
+            "markdown": false,
+            "browserHtml": true
+          }
+        }
+      },
+      "response": {
+        "extractUrlPath": ["url"],
+        "extractContentPath": ["markdown", "browserHtml"],
+        "extractHtmlPath": ["browserHtml"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

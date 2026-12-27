@@ -1,0 +1,33 @@
+{
+  "protocolVersion": 1,
+  "id": "serper",
+  "name": "Serper Scrape",
+  "description": "Serper 官方极速网页抓取接口（scrape.serper.dev），与 Serper 搜索共用密钥",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["fast", "markdown", "text"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["SERPER_API_KEY"],
+    "configKey": "serper"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "include_markdown",
+      "type": "bool",
+      "scope": "request",
+      "default": "true",
+      "description": "是否在响应中包含 Markdown 格式正文"
+    }
+  ],
+  "guide": "guide.md"
+}

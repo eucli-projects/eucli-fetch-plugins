@@ -1,0 +1,61 @@
+{
+  "protocolVersion": 1,
+  "id": "scraperapi",
+  "name": "ScraperAPI",
+  "description": "ScraperAPI 高性价比代理轮换与渲染抓取接口，原生支持 output_format=markdown",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["fast", "markdown", "text", "html", "render", "stealth"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["SCRAPERAPI_API_KEY"],
+    "configKey": "scraperapi"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "output_format",
+      "type": "enum",
+      "scope": "request",
+      "default": "markdown",
+      "enum": ["markdown", "text", "html"],
+      "description": "输出格式覆盖（默认跟随 --format）"
+    },
+    {
+      "name": "render",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否启用无头浏览器执行 JavaScript"
+    },
+    {
+      "name": "premium",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否启用高级住宅/移动代理池"
+    },
+    {
+      "name": "ultra_premium",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否启用超高级反爬破盾模式"
+    },
+    {
+      "name": "country_code",
+      "type": "string",
+      "scope": "request",
+      "description": "代理出口国家两字母代码（如 us / uk / jp）"
+    }
+  ],
+  "guide": "guide.md"
+}

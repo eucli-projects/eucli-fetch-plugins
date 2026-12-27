@@ -1,0 +1,54 @@
+{
+  "protocolVersion": 1,
+  "id": "spider",
+  "name": "Spider Cloud",
+  "description": "Spider Cloud Rust 高并发抓取接口（/scrape），智能 HTTP/Chrome 切换与按流量超低成本",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["fast", "markdown", "text", "html", "render", "stealth"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["SPIDER_API_KEY"],
+    "configKey": "spider"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "request",
+      "type": "enum",
+      "scope": "request",
+      "default": "smart",
+      "enum": ["smart", "http", "chrome"],
+      "description": "抓取引擎：smart 智能自动升级，http 纯 HTTP，chrome 无头浏览器"
+    },
+    {
+      "name": "readability",
+      "type": "bool",
+      "scope": "request",
+      "default": "true",
+      "description": "是否启用 Readability 正文提纯降噪"
+    },
+    {
+      "name": "anti_bot",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否启用强反爬破盾模式"
+    },
+    {
+      "name": "country_code",
+      "type": "string",
+      "scope": "request",
+      "description": "出口代理国家两字母代码（如 US / JP / DE）"
+    }
+  ],
+  "guide": "guide.md"
+}

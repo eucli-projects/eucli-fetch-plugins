@@ -1,0 +1,33 @@
+{
+  "baseUrl": "https://api.brightdata.com",
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/request",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "zone": "{option.zone|config.zone}",
+        "url": "{url}",
+        "format": "raw",
+        "data_format": "{option.data_format|format}",
+        "country": "$option:country"
+      },
+      "modeOverrides": {
+        "html": {
+          "bodyFields": {
+            "data_format": "html"
+          }
+        }
+      },
+      "response": {
+        "plainTextBody": true,
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

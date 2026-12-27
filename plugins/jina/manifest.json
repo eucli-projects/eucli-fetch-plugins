@@ -1,0 +1,67 @@
+{
+  "protocolVersion": 1,
+  "id": "jina",
+  "name": "Jina Reader",
+  "description": "Jina Reader 官方转 Markdown 接口（r.jina.ai），免 Key 20 RPM 起步，支持引擎切换与 CSS 裁剪",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["fast", "markdown", "text", "html", "render"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": false,
+    "allowAnonymous": true,
+    "envVars": ["JINA_API_KEY"],
+    "configKey": "jina"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "engine",
+      "type": "enum",
+      "scope": "request",
+      "default": "browser",
+      "enum": ["direct", "browser", "cf-browser-rendering"],
+      "description": "抓取引擎：direct 直连最快，browser 无头浏览器渲染，cf-browser-rendering 边缘浏览器"
+    },
+    {
+      "name": "return_format",
+      "type": "enum",
+      "scope": "request",
+      "default": "markdown",
+      "enum": ["markdown", "html", "text"],
+      "description": "返回内容格式覆盖（默认跟随 --format）"
+    },
+    {
+      "name": "target_selector",
+      "type": "string",
+      "scope": "request",
+      "description": "仅提取匹配该 CSS 选择器的区域（覆盖 --selector）"
+    },
+    {
+      "name": "remove_selector",
+      "type": "string",
+      "scope": "request",
+      "description": "提取前移除匹配该 CSS 选择器的噪点元素"
+    },
+    {
+      "name": "token_budget",
+      "type": "int",
+      "scope": "request",
+      "description": "单次响应 Token 预算上限（防超额计费）"
+    },
+    {
+      "name": "no_cache",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "设为 true 绕过 Jina 边缘缓存强制拉取最新页面"
+    }
+  ],
+  "guide": "guide.md"
+}

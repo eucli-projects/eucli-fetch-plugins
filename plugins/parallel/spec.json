@@ -1,0 +1,86 @@
+{
+  "baseUrl": "https://api.parallel.ai",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/v1/extract",
+      "authHeader": {
+        "name": "x-api-key"
+      },
+      "bodyTemplate": {
+        "urls": "$urls",
+        "objective": "$objective",
+        "full_content": "$option:full_content",
+        "excerpts": "$option:excerpts",
+        "mode": "$option:extract_mode"
+      },
+      "modeOverrides": {
+        "fast": {
+          "bodyFields": {
+            "mode": "fast"
+          }
+        },
+        "render": {
+          "bodyFields": {
+            "mode": "standard"
+          }
+        }
+      },
+      "response": {
+        "extractUrlPath": ["results.0.url"],
+        "extractTitlePath": ["results.0.title"],
+        "extractPublishedAtPath": ["results.0.published_date"],
+        "extractContentPath": ["results.0.full_content", "results.0.excerpts"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    },
+    "batch": {
+      "method": "POST",
+      "path": "/v1/extract",
+      "authHeader": {
+        "name": "x-api-key"
+      },
+      "bodyTemplate": {
+        "urls": "$urls",
+        "objective": "$objective",
+        "full_content": "$option:full_content",
+        "excerpts": "$option:excerpts",
+        "mode": "$option:extract_mode"
+      },
+      "modeOverrides": {
+        "fast": {
+          "bodyFields": {
+            "mode": "fast"
+          }
+        },
+        "render": {
+          "bodyFields": {
+            "mode": "standard"
+          }
+        }
+      },
+      "response": {
+        "documentsPath": ["results"],
+        "docFields": {
+          "url": ["url"],
+          "title": ["title"],
+          "content": ["full_content", "excerpts"],
+          "publishedAt": ["published_date"]
+        },
+        "failedPath": ["errors"],
+        "failedFields": {
+          "url": ["url"],
+          "error": ["message", "error"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

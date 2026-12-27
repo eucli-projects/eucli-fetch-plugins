@@ -1,0 +1,55 @@
+{
+  "protocolVersion": 1,
+  "id": "zhipu",
+  "name": "Zhipu Web Reader",
+  "description": "智谱开放平台官方网页阅读接口（/api/paas/v4/reader），中文站点友好、支持缓存与图片保留控制",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["fast", "markdown", "text"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["ZHIPU_API_KEY", "BIGMODEL_API_KEY"],
+    "configKey": "zhipu"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "return_format",
+      "type": "enum",
+      "scope": "request",
+      "default": "markdown",
+      "enum": ["markdown", "text"],
+      "description": "返回正文格式（markdown 或 text）"
+    },
+    {
+      "name": "retain_images",
+      "type": "bool",
+      "scope": "request",
+      "default": "true",
+      "description": "是否在 Markdown 正文中保留图片链接"
+    },
+    {
+      "name": "no_cache",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "设为 true 跳过服务端缓存强制重新抓取"
+    },
+    {
+      "name": "with_links_summary",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否附带页面链接汇总"
+    }
+  ],
+  "guide": "guide.md"
+}

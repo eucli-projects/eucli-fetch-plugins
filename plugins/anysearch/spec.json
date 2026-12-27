@@ -1,0 +1,30 @@
+{
+  "baseUrl": "https://api.anysearch.com",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/v1/extract",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "url": "{url}"
+      },
+      "response": {
+        "codeField": "code",
+        "expectedCode": 0,
+        "messageField": "message",
+        "extractUrlPath": ["data.url"],
+        "extractTitlePath": ["data.title"],
+        "extractContentPath": ["data.content"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

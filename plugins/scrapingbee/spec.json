@@ -1,0 +1,47 @@
+{
+  "baseUrl": "https://app.scrapingbee.com",
+  "operations": {
+    "fetch": {
+      "method": "GET",
+      "path": "/api/v1",
+      "authQueryParam": "api_key",
+      "queryParams": [
+        { "name": "url", "value": "{url}" },
+        { "name": "return_page_markdown", "value": "true" },
+        { "name": "render_js", "value": "{option.render_js}", "omitEmpty": true },
+        { "name": "premium_proxy", "value": "{option.premium_proxy}", "omitEmpty": true },
+        { "name": "stealth_proxy", "value": "{option.stealth_proxy}", "omitEmpty": true },
+        { "name": "country_code", "value": "{option.country_code}", "omitEmpty": true }
+      ],
+      "modeOverrides": {
+        "fast": {
+          "queryParams": [
+            { "name": "render_js", "value": "false" }
+          ]
+        },
+        "render": {
+          "queryParams": [
+            { "name": "render_js", "value": "true" }
+          ]
+        },
+        "stealth": {
+          "queryParams": [
+            { "name": "render_js", "value": "true" },
+            { "name": "stealth_proxy", "value": "true" }
+          ]
+        },
+        "html": {
+          "queryParams": [
+            { "name": "return_page_markdown", "value": "false" }
+          ]
+        }
+      },
+      "response": {
+        "plainTextBody": true,
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "protocolVersion": 1,
+  "id": "scrapingbee",
+  "name": "ScrapingBee",
+  "description": "ScrapingBee 高口碑无头渲染与隐身代理接口（/api/v1），原生直出 Markdown",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["fast", "markdown", "text", "html", "render", "stealth"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["SCRAPINGBEE_API_KEY"],
+    "configKey": "scrapingbee"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "render_js",
+      "type": "bool",
+      "scope": "request",
+      "default": "true",
+      "description": "是否启用无头 Chrome 渲染 JavaScript（false 更省积分）"
+    },
+    {
+      "name": "premium_proxy",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否启用高质量住宅代理"
+    },
+    {
+      "name": "stealth_proxy",
+      "type": "bool",
+      "scope": "request",
+      "default": "false",
+      "description": "是否启用最高级别隐身反爬代理"
+    },
+    {
+      "name": "country_code",
+      "type": "string",
+      "scope": "request",
+      "description": "出口国家两字母代码（如 us / gb / jp）"
+    }
+  ],
+  "guide": "guide.md"
+}

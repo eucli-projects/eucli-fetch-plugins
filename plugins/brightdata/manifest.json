@@ -1,0 +1,47 @@
+{
+  "protocolVersion": 1,
+  "id": "brightdata",
+  "name": "Bright Data Web Unlocker",
+  "description": "Bright Data 企业级 Web Unlocker 破盾接口，自动过验证码与强反爬并直出 Markdown",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["markdown", "html", "render", "stealth"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["BRIGHTDATA_API_KEY"],
+    "configKey": "brightdata"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "zone",
+      "type": "string",
+      "scope": "both",
+      "required": true,
+      "description": "Bright Data Web Unlocker Zone 名称（建议通过 config provider-set brightdata --option zone=<名> 持久化）"
+    },
+    {
+      "name": "data_format",
+      "type": "enum",
+      "scope": "request",
+      "default": "markdown",
+      "enum": ["markdown", "html"],
+      "description": "返回数据格式：markdown（默认）或 html"
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "scope": "request",
+      "description": "目标出口国家两字母代码（如 us / gb / jp）"
+    }
+  ],
+  "guide": "guide.md"
+}

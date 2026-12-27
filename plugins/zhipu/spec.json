@@ -1,0 +1,33 @@
+{
+  "baseUrl": "https://open.bigmodel.cn",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "fetch": {
+      "method": "POST",
+      "path": "/api/paas/v4/reader",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "url": "{url}",
+        "timeout": "$timeoutSec",
+        "return_format": "{option.return_format|format}",
+        "retain_images": "$option:retain_images",
+        "no_cache": "$option:no_cache",
+        "with_links_summary": "$option:with_links_summary"
+      },
+      "response": {
+        "extractUrlPath": ["reader_result.url"],
+        "extractTitlePath": ["reader_result.title"],
+        "extractDescriptionPath": ["reader_result.description"],
+        "extractContentPath": ["reader_result.content"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

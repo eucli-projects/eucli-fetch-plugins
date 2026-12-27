@@ -1,0 +1,45 @@
+{
+  "protocolVersion": 1,
+  "id": "cloudflare",
+  "name": "Cloudflare Browser Rendering",
+  "description": "Cloudflare 边缘无头浏览器渲染接口（/browser-rendering/markdown），按浏览器小时超低价计费",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["markdown", "html", "render"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["CLOUDFLARE_API_TOKEN"],
+    "configKey": "cloudflare"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "accountId",
+      "type": "string",
+      "scope": "config",
+      "required": true,
+      "description": "Cloudflare Account ID（持久化配置：efetch config provider-set cloudflare --option accountId=<ID>）"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "scope": "request",
+      "description": "单次请求临时覆盖 Cloudflare Account ID"
+    },
+    {
+      "name": "user_agent",
+      "type": "string",
+      "scope": "request",
+      "description": "自定义渲染浏览器的 User-Agent 字符串"
+    }
+  ],
+  "guide": "guide.md"
+}

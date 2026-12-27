@@ -1,0 +1,40 @@
+{
+  "protocolVersion": 1,
+  "id": "you",
+  "name": "You.com Extract",
+  "description": "You.com 官方网页与复杂文档提取接口（ydc-index.io/v1/extract），PDF 表格与财报解析极强",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch"],
+  "modes": ["fast", "markdown", "html", "render"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["YDC_API_KEY", "YOU_API_KEY"],
+    "configKey": "you"
+  },
+  "limits": {
+    "maxBatchUrls": 1
+  },
+  "options": [
+    {
+      "name": "parse_effort",
+      "type": "enum",
+      "scope": "request",
+      "default": "standard",
+      "enum": ["standard", "lite"],
+      "description": "文档解析深度：standard 精析表格/图表/PDF，lite 轻量极速"
+    },
+    {
+      "name": "max_age",
+      "type": "int",
+      "scope": "request",
+      "description": "允许接受的缓存最大新鲜度（秒），0 表示强制实时回源"
+    }
+  ],
+  "guide": "guide.md"
+}

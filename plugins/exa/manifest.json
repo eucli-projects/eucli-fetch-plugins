@@ -1,0 +1,47 @@
+{
+  "protocolVersion": 1,
+  "id": "exa",
+  "name": "Exa Contents",
+  "description": "Exa 官方网页正文批量提取接口（/contents），支持索引秒读与 livecrawl 实时抓取",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["fetch", "batch"],
+  "modes": ["fast", "markdown", "text", "batch"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "2.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["EXA_API_KEY"],
+    "configKey": "exa"
+  },
+  "limits": {
+    "maxBatchUrls": 20
+  },
+  "costHintUsd": 0.001,
+  "options": [
+    {
+      "name": "livecrawl",
+      "type": "enum",
+      "scope": "request",
+      "default": "fallback",
+      "enum": ["never", "fallback", "always", "preferred"],
+      "description": "实时抓取策略：never 仅读缓存，fallback 缓存缺失时实时抓，always 强制实时抓，preferred 优先实时"
+    },
+    {
+      "name": "livecrawl_timeout",
+      "type": "int",
+      "scope": "request",
+      "description": "livecrawl 实时回源超时毫秒数"
+    },
+    {
+      "name": "subpages",
+      "type": "int",
+      "scope": "request",
+      "description": "额外级联抓取的子页面数量"
+    }
+  ],
+  "guide": "guide.md"
+}
